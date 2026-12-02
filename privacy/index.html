@@ -1,1 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Youcan - Privacy Policy and Terms of Use</title>
+  <meta name="description" content="Privacy Policy and Terms of Use for the Youcan Android application (com.drnitz.youcan)." />
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --surface: #fffdf9;
+      --surface-alt: #efe8d9;
+      --text: #1b1813;
+      --text-muted: #554f43;
+      --accent: #7a4e10;
+      --accent-soft: #f3e0be;
+      --border: #cfc4b0;
+      --control-border: #827664;
+      --focus: #5a3806;
+      color-scheme: light;
+    }
 
+    html[data-theme="dark"] {
+      --bg: #121110;
+      --surface: #1b1916;
+      --surface-alt: #24211c;
+      --text: #f3eee4;
+      --text-muted: #c2b9aa;
+      --accent: #e5a45c;
+      --accent-soft: #362612;
+      --border: #463f35;
+      --control-border: #756c5e;
+      --focus: #f7dfb8;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a[href],
+    button,
+    summary {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--focus);
+      border-radius: 6px;
+      font-weight: 600;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .wrap {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .brand-id {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav[aria-label="Document sections"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-link,
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--control-border);
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-link:hover,
+    .theme-btn:hover {
+      background-color: var(--surface-alt);
+      border-color: var(--accent);
+    }
+
+    .nav-link:active,
+    .theme-btn:active {
+      background-color: var(--accent-soft);
+    }
+
+    main {
+      padding: 2.25rem 0 3.5rem;
+    }
+
+    .intro {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .meta-row {
+      margin: 0 0 1rem;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .summary-box {
+      background-color: var(--surface);
+      border: 1px solid var(--control-border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+
+    .summary-box p {
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    h3 {
+      margin: 1.5rem 0 0.5rem;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+    }
+
+    ul {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--control-border);
+      border-radius: 8px;
+      background-color: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    a.inline-link {
+      color: var(--accent);
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    a.inline-link:hover {
+      opacity: 0.85;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 1.5rem 0 2.25rem;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    footer p {
+      margin: 0 0 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to document</a>
+
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <span class="brand-name">Youcan</span>
+        <span class="brand-id">Package: com.drnitz.youcan</span>
+      </div>
+      <div class="topbar-controls">
+        <nav aria-label="Document sections">
+          <a class="nav-link" href="#privacy-policy">Privacy Policy</a>
+          <a class="nav-link" href="#terms-of-use">Terms of Use</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">
+          Dark theme
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <div class="intro">
+      <h1>Privacy Policy and Terms of Use</h1>
+      <p class="meta-row">Effective date: December 3, 2026 &middot; Applies to Youcan for Android</p>
+      <div class="summary-box">
+        <p>
+          Youcan stores your tasks, study sessions, streaks, reminders, countdowns, quotes, and custom
+          mascots locally on your device. Youcan does not require an account, does not contain advertising
+          SDKs, and does not sell or send your personal data to developer servers.
+        </p>
+      </div>
+    </div>
+
+    <section id="privacy-policy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy Policy</h2>
+
+      <p>
+        This Privacy Policy explains how Youcan handles information when you use the Android application
+        (<code>com.drnitz.youcan</code>).
+      </p>
+
+      <h3>1. Data Stored Locally on Your Device</h3>
+      <p>
+        Youcan saves the information you create directly inside app-private storage on your device using
+        an on-device SQLite database (Room) and Android DataStore preferences. This includes:
+      </p>
+      <ul>
+        <li>Study tasks, schedules, study reminders, exam countdowns, and focus timer sessions.</li>
+        <li>Streak history, daily focus goals, favorite quotes, custom quotes, and theme/workspace settings.</li>
+        <li>Optional app-block rules and selected distracting apps configured for Focus Shield.</li>
+        <li>Optional downloaded model files and custom mascot images saved inside private app directories.</li>
+      </ul>
+      <p>
+        Youcan does not operate developer backend servers and does not collect analytics, crash telemetry,
+        advertising identifiers, or user profiles.
+      </p>
+
+      <h3>2. Optional Internet Downloads</h3>
+      <p>
+        Core study features work offline. Youcan uses internet access only when you explicitly request one of
+        the optional downloads below:
+      </p>
+      <ul>
+        <li>
+          When you enable offline speech recognition, Youcan downloads the open-source Whisper model
+          (<code>ggml-base.en-q5_1.bin</code>) directly from Hugging Face over HTTPS into private app
+          storage.
+        </li>
+        <li>
+          When you open Mascot Creator and request model setup, Youcan downloads the background-removal
+          and stylization models (<code>u2netp.onnx</code>, <code>cartoonizer.onnx</code>, and optional
+          <code>face_paint_512_v2_0.onnx</code>) from Hugging Face over HTTPS into private app storage.
+        </li>
+        <li>
+          When you download an optional focus background scene, your device fetches that media file over
+          HTTPS into private app storage.
+        </li>
+      </ul>
+      <p>
+        When your device connects to third-party file hosts such as Hugging Face or GitHub to download
+        optional models, standard network connection metadata (such as your IP address and user-agent string)
+        is handled under those third-party hosts' own privacy policies.
+      </p>
+
+      <h3>3. Device Permissions and Why Youcan Requests Them</h3>
+      <p>Every sensitive Android permission is optional and requested only for its corresponding feature:</p>
+
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Permission</th>
+              <th scope="col">On-Device Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>RECORD_AUDIO</code></td>
+              <td>
+                Used for voice command capture. When offline Whisper mode is enabled, audio is processed
+                in memory on your device and discarded after transcription. No voice recordings are
+                uploaded to Youcan servers.
+              </td>
+            </tr>
+            <tr>
+              <td><code>PACKAGE_USAGE_STATS</code></td>
+              <td>
+                Used on-device to show daily screen-time charts and detect when a user-selected
+                distracting app enters the foreground while Focus Shield is active. Usage history stays
+                on your device.
+              </td>
+            </tr>
+            <tr>
+              <td><code>SYSTEM_ALERT_WINDOW</code></td>
+              <td>
+                Displays the floating focus timer pill, break-pass pill, and the Focus Shield overlay
+                screen over distracting apps.
+              </td>
+            </tr>
+            <tr>
+              <td><code>SCHEDULE_EXACT_ALARM</code> &amp; <code>POST_NOTIFICATIONS</code></td>
+              <td>
+                Delivers scheduled study reminders, timer phase completion alerts, and active timer controls.
+              </td>
+            </tr>
+            <tr>
+              <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td>
+              <td>
+                Keeps active Pomodoro countdowns, the floating study dock, and Focus Shield monitoring
+                running reliably while you use other apps.
+              </td>
+            </tr>
+            <tr>
+              <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+              <td>
+                Checks connectivity and downloads optional offline Whisper voice models, ONNX mascot models,
+                or optional background media when triggered by you.
+              </td>
+            </tr>
+            <tr>
+              <td>Photo / Media Picker</td>
+              <td>
+                Reads only the photo you choose from your gallery when creating a custom mascot or setting
+                a custom focus background. Mascot cutout and cartoon processing run locally on-device.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. Sharing, Backups, and Data Deletion</h3>
+      <ul>
+        <li>
+          Sharing a streak card image or copying a quote occurs only when you tap Share or Copy using
+          Android's system share sheet or clipboard.
+        </li>
+        <li>
+          Large downloaded models and media folders (<code>voice_models/</code>, <code>mascot_models/</code>,
+          <code>live_wallpapers/</code>) are excluded from Android cloud backup and device transfer rules.
+          App preferences and database records follow Android's standard backup rules unless disabled in
+          your device settings.
+        </li>
+        <li>
+          You can delete downloaded AI models inside app settings, delete individual tasks, countdowns,
+          mascots, or quotes inside the app, or remove all local data via Android Settings &gt; Apps &gt;
+          Youcan &gt; Storage &gt; Clear data, or by uninstalling the app.
+        </li>
+      </ul>
+
+      <h3>5. Children's Privacy</h3>
+      <p>
+        Youcan is a general productivity and study tool and does not knowingly collect personal information
+        from children under 13 (or the applicable age of digital consent in your region).
+      </p>
+
+      <h3>6. Changes to This Policy</h3>
+      <p>
+        If Youcan's data handling changes in future releases, we will update this page and change the effective
+        date at the top before publishing the update.
+      </p>
+    </section>
+
+    <section id="terms-of-use" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">Terms of Use</h2>
+
+      <p>
+        By downloading or using Youcan, you agree to these Terms of Use. If you do not agree, do not use the
+        application.
+      </p>
+
+      <h3>1. Permitted Use</h3>
+      <p>
+        Youcan is provided for personal study planning, focus timing, habit tracking, and self-managed
+        distraction reduction. You agree to use the app in compliance with applicable laws and not attempt to
+        abuse, reverse-engineer for malicious redistribution, or disrupt third-party model hosts accessed
+        through optional downloads.
+      </p>
+
+      <h3>2. User-Added Content</h3>
+      <p>
+        You retain ownership of all custom quotes, notes, schedules, and mascot images you add on your device.
+        You are responsible for ensuring you have the right to use any photos or text you import into the app.
+      </p>
+
+      <h3>3. Optional Focus Shield and Alarms Disclaimer</h3>
+      <p>
+        Focus Shield, study reminders, and countdown alerts rely on Android operating system permissions,
+        battery optimization rules, and OEM background policies. While Youcan is built to run reliably, you
+        remain responsible for your own academic, exam, or work deadlines and should not rely on the app as a
+        sole mission-critical alarm.
+      </p>
+
+      <h3>4. Open-Source Components and Downloaded Models</h3>
+      <p>
+        Youcan incorporates open-source software and optional downloadable models (including whisper.cpp,
+        ONNX Runtime, U2-Net / Cartoonizer / AnimeGANv2 model weights, and open icon assets). Each component
+        remains subject to its respective open-source license terms.
+      </p>
+
+      <h3>5. Disclaimer of Warranties and Limitation of Liability</h3>
+      <p>
+        Youcan is provided "as is" and "as available" without warranties of any kind, express or implied,
+        including fitness for a particular purpose or uninterrupted availability. To the maximum extent
+        permitted by law, the developer is not liable for lost study data, missed alarms, or indirect damages
+        arising from use of the app.
+      </p>
+
+      <h3>6. Updates to These Terms</h3>
+      <p>
+        We may update these Terms of Use when adding new features or meeting store requirements. Continued use
+        of the app after an update constitutes acceptance of the revised terms.
+      </p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>
+        For privacy questions, support requests, or bug reports regarding Youcan
+        (<code>com.drnitz.youcan</code>):
+      </p>
+      <ul>
+        <li>
+          Support &amp; issue tracker:
+          <a class="inline-link" href="https://github.com/DrNitz/Youcan/issues">github.com/DrNitz/Youcan/issues</a>
+        </li>
+        <li>
+          Developer email (for Play Console listing): <code>[Add your support email before publishing]</code>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Youcan (<code>com.drnitz.youcan</code>)</p>
+      <p>Source &amp; releases: <a class="inline-link" href="https://github.com/DrNitz/Youcan">github.com/DrNitz/Youcan</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var storageKey = "youcan-legal-theme";
+      var media = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+      function applyTheme(mode) {
+        var isDark = mode === "dark";
+        root.setAttribute("data-theme", isDark ? "dark" : "light");
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.textContent = isDark ? "Light theme" : "Dark theme";
+      }
+
+      var saved = null;
+      try {
+        saved = localStorage.getItem(storageKey);
+      } catch (e) {}
+
+      if (saved === "light" || saved === "dark") {
+        applyTheme(saved);
+      } else {
+        applyTheme(media && media.matches ? "dark" : "light");
+      }
+
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(storageKey, next);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
